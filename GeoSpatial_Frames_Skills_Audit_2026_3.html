@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)file:///C:/Users/MacfadenK/Downloads/GeoFrames_Skills_Audit_41.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="file:///C:/Users/MacfadenK/Downloads/GeoSpatial_Frames_Skills_Audit_2026_files/xlsx.full.min.js.download"></script>
+<title>Geo-Spatial Frames Skills Audit 2026</title>
+<style>
+  :root {
+    --primary:#0a4fa6;--dark:#062d6e;--mid:#0d5cc7;
+    --bg:#f0f5ff;--border:#c5d8f5;--text:#0c1f45;
+    --muted:#4a6fa5;--accent:#1769d4;--success:#1565c0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+  header{background:var(--dark);border-bottom:4px solid var(--mid)}
+  .h-inner{max-width:820px;margin:0 auto;padding:20px 28px;display:flex;align-items:center;gap:14px}
+  .h-text h1{font-size:17px;font-weight:700;color:#fff}
+  .h-text p{font-size:11px;color:#a8c4f0;margin-top:2px}
+  .pw{background:var(--primary)}
+  .pi{max-width:820px;margin:0 auto;padding:8px 28px;display:flex;align-items:center;gap:12px}
+  .pt{flex:1;height:3px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+  .pf{height:100%;background:#fff;border-radius:2px;transition:width .4s;width:0%}
+  .pl{font-size:11px;color:#a8c4f0;white-space:nowrap}
+  .dots{display:flex;gap:5px}
+  .dot-s{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .3s}
+  .dot-s.active{background:#fff;width:18px;border-radius:4px}
+  .dot-s.done{background:#7eb8f7}
+  main{max-width:820px;margin:0 auto;padding:22px 28px 60px}
+  .sec{background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:18px;overflow:hidden;display:none}
+  .sec.active{display:block}
+  .sh{background:linear-gradient(135deg,var(--dark),var(--mid));padding:13px 20px;display:flex;align-items:center;gap:12px}
+  .sn{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--primary);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .st{color:#fff;font-size:14px;font-weight:600}
+  .ss{color:#a8c4f0;font-size:11px;margin-top:1px}
+  .sb{padding:18px 20px}
+  .fg{margin-bottom:14px}
+  .fg:last-child{margin-bottom:0}
+  label.lbl{display:block;font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+  .req{color:#c0392b}
+  input[type=text],input[type=email],select,textarea{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;color:var(--text);background:#fff;outline:none;transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(23,105,212,.15)}
+  textarea{resize:vertical;min-height:62px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:6px;margin-top:4px}
+  .ri{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;cursor:pointer;background:#f4f8ff;font-size:12px;transition:all .15s}
+  .ri:hover{border-color:var(--accent);background:#e0edff}
+  .ri input{accent-color:var(--accent);width:13px;height:13px}
+  .skill-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  .skill-table th{background:#e8f0fc;padding:7px 10px;text-align:left;font-weight:600;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--border)}
+  .skill-table td{padding:6px 10px;border-bottom:1px solid #edf2fc;vertical-align:middle}
+  .skill-table tr:last-child td{border-bottom:none}
+  .skill-table tr:hover td{background:#f4f8ff}
+  .rg{display:flex;gap:5px}
+  .rb{width:29px;height:25px;border:1px solid var(--border);border-radius:4px;background:#fff;cursor:pointer;font-size:11px;font-weight:600;color:var(--muted);transition:all .12s;display:flex;align-items:center;justify-content:center}
+  .rb:hover{border-color:var(--accent);color:var(--accent)}
+  .rb.s1{background:#fee2e2;border-color:#ef4444;color:#b91c1c}
+  .rb.s2{background:#ffedd5;border-color:#f97316;color:#c2410c}
+  .rb.s3{background:#fef9c3;border-color:#eab308;color:#854d0e}
+  .rb.s4{background:#dbeafe;border-color:#3b82f6;color:#1d4ed8}
+  .rb.s5{background:#bfdbfe;border-color:var(--accent);color:#1e3a8a}
+  .rleg{display:flex;gap:14px;margin-bottom:9px;flex-wrap:wrap}
+  .rleg span{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px}
+  .dl{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:6px;margin-top:4px}
+  .ci{display:flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;cursor:pointer;background:#f4f8ff;font-size:12px;transition:all .15s}
+  .ci:hover{border-color:var(--accent);background:#e0edff}
+  .ci input{accent-color:var(--accent);width:13px;height:13px}
+  .divider{height:1px;background:var(--border);margin:14px 0}
+  .info-box{background:#e8f0fc;border:1px solid #b3cef5;border-radius:7px;padding:9px 13px;margin-bottom:14px;font-size:12px;color:var(--dark)}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+  .btn{padding:9px 20px;border-radius:7px;border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .18s}
+  .b-sec{background:#fff;color:var(--text);border:1px solid var(--border)}
+  .b-sec:hover{background:#e8f0fc}
+  .b-pri{background:var(--primary);color:#fff}
+  .b-pri:hover{background:var(--dark)}
+  .b-sub{background:var(--mid);color:#fff;padding:10px 26px}
+  .b-sub:hover{background:var(--dark)}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .done-screen{display:none;text-align:center;padding:50px 28px}
+  .done-screen.active{display:block}
+  .done-icon{width:56px;height:56px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+  .done-icon svg{width:26px;height:26px;fill:#fff}
+  .done-screen h2{font-size:20px;font-weight:700;margin-bottom:8px;color:var(--dark)}
+  .done-screen p{color:var(--muted);font-size:13px;max-width:440px;margin:0 auto 6px}
+  .err{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,68,68,.15)!important}
+  .err-msg{font-size:11px;color:#ef4444;margin-top:4px;display:block}
+  .rb.unrated{border-color:#ef4444;background:#fff5f5}
+  .val-banner{background:#fef2f2;border:1px solid #fecaca;border-radius:7px;padding:9px 13px;margin-bottom:14px;font-size:12px;color:#b91c1c;display:none}
+  .val-banner.show{display:block}
+  @media(max-width:580px){.h-inner,main{padding:14px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-inner">
+    <div class="h-text">
+      <h1>Geo-Spatial Frames Skills Audit 2026</h1>
+      <p>Geography Division &nbsp;|&nbsp; Strategic Plan 2026/27–2029/30 &nbsp;|&nbsp; Transformed Capability Initiative</p>
+    </div>
+  </div>
+</header>
+
+<div class="pw">
+  <div class="pi">
+    <div class="dots" id="dots"><div class="dot-s active" id="d1"></div><div class="dot-s" id="d2"></div><div class="dot-s" id="d3"></div><div class="dot-s" id="d4"></div><div class="dot-s" id="d5"></div><div class="dot-s" id="d6"></div></div>
+    <div class="pt"><div class="pf" id="pf" style="width: 0%;"></div></div>
+    <div class="pl" id="pl">Section 1 of 6</div>
+  </div>
+</div>
+
+<main>
+<div id="wrap">
+
+  <!-- S1: Personal -->
+  <div class="sec active" id="sec1">
+    <div class="sh"><div class="sn">1</div><div><div class="st">Personal &amp; Role Information</div><div class="ss">Basic details about you and your position</div></div></div>
+    <div class="sb">
+      <div class="val-banner" id="err1">Please complete all required fields before continuing.</div>
+      <div class="info-box">This skills audit supports the Geography Division's <strong>Strategic Plan 2026/27–2029/30</strong> and is specifically aligned to <em>Strategic Outcome 4: Transformed Capability</em> — building a diverse, skilled, professional and versatile workforce. Your responses are confidential and will directly inform training, capacity development and succession planning across the Division.</div>
+      <div class="two">
+        <div class="fg"><label class="lbl">Full Name <span class="req">*</span></label><input type="text" id="fullName" placeholder="e.g. Thabo Nkosi"></div>
+        <div class="fg"><label class="lbl">Email Address <span class="req">*</span></label><input type="email" id="email" placeholder="name@statssa.gov.za"></div>
+      </div>
+      <div class="two">
+        <div class="fg"><label class="lbl">Job Title <span class="req">*</span></label><input type="text" id="jobTitle" placeholder="e.g. GIS Technician"></div>
+        <div class="fg"><label class="lbl">Years in GIS <span class="req">*</span></label>
+          <select id="yearsExp">
+            <option value="">— Select —</option>
+            <option>Less than 1 year</option><option>1 – 3 years</option>
+            <option>3 – 5 years</option><option>5 – 10 years</option><option>More than 10 years</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label class="lbl">Highest GIS-Related Qualification</label>
+        <select id="qual">
+          <option value="">— Select —</option>
+          <option>No formal GIS qualification</option><option>Short course / certificate</option>
+          <option>National Diploma in GIS / Geomatics</option><option>BTech / Bachelor's Degree</option>
+          <option>Honours Degree</option><option>Master's Degree or higher</option>
+          <option value="Other">Other (please specify)</option>
+        </select>
+      </div>
+      <div class="fg" id="otherQualWrap" style="display:none"><label class="lbl">Please specify your GIS qualification</label><input type="text" id="otherQual" placeholder="e.g. BSc Geography, GIS Certificate..."></div>
+      <div class="fg"><label class="lbl">Other Non-GIS Qualification</label><input type="text" id="nonGisQual" placeholder="e.g. BSc Statistics, National Diploma in IT, BCom..."></div>
+
+    </div>
+  </div>
+
+  <!-- S2: Core Skills -->
+  <div class="sec" id="sec2">
+    <div class="sh"><div class="sn">2</div><div><div class="st">Core ArcGIS Skills</div><div class="ss">Rate proficiency: 1 = No knowledge → 5 = Expert</div></div></div>
+    <div class="sb">
+      <div class="val-banner" id="err2">Please rate all skills before continuing.</div>
+      <div class="rleg">
+        <span><span class="dl" style="background:#ef4444"></span>1 No knowledge</span>
+        <span><span class="dl" style="background:#f97316"></span>2 Basic awareness</span>
+        <span><span class="dl" style="background:#eab308"></span>3 Intermediate</span>
+        <span><span class="dl" style="background:#22c55e"></span>4 Proficient</span>
+        <span><span class="dl" style="background:#1d9e75"></span>5 Expert</span>
+      </div>
+      <table class="skill-table"><thead><tr><th style="width:62%">Skill</th><th>Rating (1–5)</th></tr></thead><tbody id="coreBody"><tr><td>Navigate and use the ArcGIS Pro interface</td><td><div class="rg"><button class="rb" onclick="setR(&#39;core_0&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;core_0&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;core_0&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;core_0&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;core_0&#39;,5,this)">5</button></div></td></tr><tr><td>Create and manage map projects in ArcGIS Pro</td><td><div class="rg"><button class="rb" onclick="setR(&#39;core_1&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;core_1&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;core_1&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;core_1&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;core_1&#39;,5,this)">5</button></div></td></tr><tr><td>Import / export spatial data (shapefiles, geodatabases, CSV)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;core_2&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;core_2&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;core_2&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;core_2&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;core_2&#39;,5,this)">5</button></div></td></tr><tr><td>Edit features and attributes in ArcGIS Pro</td><td><div class="rg"><button class="rb" onclick="setR(&#39;core_3&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;core_3&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;core_3&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;core_3&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;core_3&#39;,5,this)">5</button></div></td></tr><tr><td>Perform geoprocessing tasks (clip, merge, intersect, dissolve)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;core_4&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;core_4&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;core_4&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;core_4&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;core_4&#39;,5,this)">5</button></div></td></tr><tr><td>Conduct spatial analysis (overlay, buffer, proximity)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;core_5&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;core_5&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;core_5&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;core_5&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;core_5&#39;,5,this)">5</button></div></td></tr><tr><td>Work with coordinate systems and map projections</td><td><div class="rg"><button class="rb" onclick="setR(&#39;core_6&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;core_6&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;core_6&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;core_6&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;core_6&#39;,5,this)">5</button></div></td></tr><tr><td>Manage and publish data to ArcGIS Online / geo-portal</td><td><div class="rg"><button class="rb" onclick="setR(&#39;core_7&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;core_7&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;core_7&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;core_7&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;core_7&#39;,5,this)">5</button></div></td></tr><tr><td>Use data management tools in ArcGIS Pro (geodatabase management, data conversion, schema tools)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;core_8&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;core_8&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;core_8&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;core_8&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;core_8&#39;,5,this)">5</button></div></td></tr><tr><td>Support mixed-mode data collection workflows</td><td><div class="rg"><button class="rb" onclick="setR(&#39;core_9&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;core_9&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;core_9&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;core_9&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;core_9&#39;,5,this)">5</button></div></td></tr><tr><td>Conduct geo-statistical analysis to support statistical products</td><td><div class="rg"><button class="rb" onclick="setR(&#39;core_10&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;core_10&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;core_10&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;core_10&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;core_10&#39;,5,this)">5</button></div></td></tr></tbody></table>
+    </div>
+  </div>
+
+  <!-- S3: Frames Tasks -->
+  <div class="sec" id="sec3">
+    <div class="sh"><div class="sn">3</div><div><div class="st">Frames-Specific GIS Tasks</div><div class="ss">Competencies specific to Geo-Spatial Frames work</div></div></div>
+    <div class="sb">
+      <div class="val-banner" id="err3">Please rate all tasks before continuing.</div>
+      <div class="rleg">
+        <span><span class="dl" style="background:#ef4444"></span>1 No knowledge</span>
+        <span><span class="dl" style="background:#f97316"></span>2 Basic awareness</span>
+        <span><span class="dl" style="background:#eab308"></span>3 Intermediate</span>
+        <span><span class="dl" style="background:#22c55e"></span>4 Proficient</span>
+        <span><span class="dl" style="background:#1d9e75"></span>5 Expert</span>
+      </div>
+      <table class="skill-table"><thead><tr><th style="width:62%">Task / Competency</th><th>Rating (1–5)</th></tr></thead><tbody id="framesBody"><tr><td>Create and update Geo-Point (dwelling point) data</td><td><div class="rg"><button class="rb" onclick="setR(&#39;frames_0&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;frames_0&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;frames_0&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;frames_0&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;frames_0&#39;,5,this)">5</button></div></td></tr><tr><td>Delineate and update Enumeration Areas (EAs)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;frames_1&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;frames_1&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;frames_1&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;frames_1&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;frames_1&#39;,5,this)">5</button></div></td></tr><tr><td>Maintain and quality-check EA boundary topology</td><td><div class="rg"><button class="rb" onclick="setR(&#39;frames_2&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;frames_2&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;frames_2&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;frames_2&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;frames_2&#39;,5,this)">5</button></div></td></tr><tr><td>Manage and update the Place Names register / layer</td><td><div class="rg"><button class="rb" onclick="setR(&#39;frames_3&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;frames_3&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;frames_3&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;frames_3&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;frames_3&#39;,5,this)">5</button></div></td></tr><tr><td>Create and maintain the Small Area Layer (SAL)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;frames_4&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;frames_4&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;frames_4&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;frames_4&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;frames_4&#39;,5,this)">5</button></div></td></tr><tr><td>Perform EA demarcation for census fieldwork planning</td><td><div class="rg"><button class="rb" onclick="setR(&#39;frames_5&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;frames_5&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;frames_5&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;frames_5&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;frames_5&#39;,5,this)">5</button></div></td></tr><tr><td>Conduct spatial data quality assurance (QA/QC)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;frames_6&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;frames_6&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;frames_6&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;frames_6&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;frames_6&#39;,5,this)">5</button></div></td></tr><tr><td>Manage versioned editing in a multi-user geodatabase</td><td><div class="rg"><button class="rb" onclick="setR(&#39;frames_7&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;frames_7&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;frames_7&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;frames_7&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;frames_7&#39;,5,this)">5</button></div></td></tr><tr><td>Detect and resolve spatial data conflicts / overlaps</td><td><div class="rg"><button class="rb" onclick="setR(&#39;frames_8&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;frames_8&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;frames_8&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;frames_8&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;frames_8&#39;,5,this)">5</button></div></td></tr><tr><td>Use ArcGIS Enterprise for publishing frame services</td><td><div class="rg"><button class="rb" onclick="setR(&#39;frames_9&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;frames_9&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;frames_9&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;frames_9&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;frames_9&#39;,5,this)">5</button></div></td></tr></tbody></table>
+    </div>
+  </div>
+
+  <!-- S4: General & Professional Skills -->
+  <div class="sec" id="sec4">
+    <div class="sh"><div class="sn">4</div><div><div class="st">General &amp; Professional Skills</div><div class="ss">Skills needed to be successful in your individual post</div></div></div>
+    <div class="sb">
+      <div class="val-banner" id="err4">Please rate all skills before continuing.</div>
+      <div class="info-box">Rate each skill area below. These are general competencies that support success in any GIS-related post, regardless of your specific role.</div>
+      <div class="rleg">
+        <span><span class="dl" style="background:#ef4444"></span>1 No knowledge</span>
+        <span><span class="dl" style="background:#f97316"></span>2 Basic awareness</span>
+        <span><span class="dl" style="background:#eab308"></span>3 Intermediate</span>
+        <span><span class="dl" style="background:#22c55e"></span>4 Proficient</span>
+        <span><span class="dl" style="background:#1d9e75"></span>5 Expert</span>
+      </div>
+
+      <p style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;margin-top:4px">Computer &amp; MS Office Skills</p>
+      <table class="skill-table" style="margin-bottom:18px">
+        <thead><tr><th style="width:62%">Skill</th><th>Rating (1–5)</th></tr></thead>
+        <tbody>
+          <tr style="background:#f0f5ff">
+            <td colspan="2" style="font-size:11.5px;font-weight:700;color:var(--primary);padding:7px 10px;letter-spacing:.3px">
+              ▸ MS Office Suite
+            </td>
+          </tr>
+          <tr><td colspan="2"><div id="msOfficeBody-wrap"><table style="width:100%;border-collapse:collapse"><tbody id="msOfficeBody"><tr><td>Microsoft Word (documents, reports, formatting)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;msoff_0&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;msoff_0&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;msoff_0&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;msoff_0&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;msoff_0&#39;,5,this)">5</button></div></td></tr><tr><td>Microsoft Excel (data entry, formulas, charts)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;msoff_1&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;msoff_1&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;msoff_1&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;msoff_1&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;msoff_1&#39;,5,this)">5</button></div></td></tr><tr><td>Microsoft PowerPoint (presentations, slide design)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;msoff_2&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;msoff_2&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;msoff_2&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;msoff_2&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;msoff_2&#39;,5,this)">5</button></div></td></tr><tr><td>Microsoft Teams / SharePoint (collaboration tools)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;msoff_3&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;msoff_3&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;msoff_3&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;msoff_3&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;msoff_3&#39;,5,this)">5</button></div></td></tr></tbody></table></div></td></tr>
+        </tbody>
+      </table>
+
+      <p style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px">Professional &amp; Analytical Skills</p>
+      <table class="skill-table" style="margin-bottom:18px"><thead><tr><th style="width:62%">Skill</th><th>Rating (1–5)</th></tr></thead><tbody id="genBody"><tr><td>Project management (planning, timelines, deliverables)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;gen_0&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;gen_0&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;gen_0&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;gen_0&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;gen_0&#39;,5,this)">5</button></div></td></tr><tr><td>Report writing (clear, structured, professional reports)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;gen_1&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;gen_1&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;gen_1&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;gen_1&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;gen_1&#39;,5,this)">5</button></div></td></tr><tr><td>Presentation skills (delivering to groups, stakeholders)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;gen_2&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;gen_2&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;gen_2&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;gen_2&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;gen_2&#39;,5,this)">5</button></div></td></tr><tr><td>Analytical thinking &amp; problem solving</td><td><div class="rg"><button class="rb" onclick="setR(&#39;gen_3&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;gen_3&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;gen_3&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;gen_3&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;gen_3&#39;,5,this)">5</button></div></td></tr></tbody></table>
+
+      <p style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px">Soft Skills</p>
+      <table class="skill-table"><thead><tr><th style="width:62%">Skill</th><th>Rating (1–5)</th></tr></thead><tbody id="softBody"><tr><td>Communication (written and verbal, across all levels)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;soft_0&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;soft_0&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;soft_0&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;soft_0&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;soft_0&#39;,5,this)">5</button></div></td></tr><tr><td>Adaptability (adjusting to change and new challenges)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;soft_1&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;soft_1&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;soft_1&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;soft_1&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;soft_1&#39;,5,this)">5</button></div></td></tr><tr><td>Critical thinking (evaluating information to make sound decisions)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;soft_2&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;soft_2&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;soft_2&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;soft_2&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;soft_2&#39;,5,this)">5</button></div></td></tr><tr><td>Time management (prioritising tasks and meeting deadlines)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;soft_3&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;soft_3&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;soft_3&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;soft_3&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;soft_3&#39;,5,this)">5</button></div></td></tr><tr><td>Interpersonal skills (building positive working relationships)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;soft_4&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;soft_4&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;soft_4&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;soft_4&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;soft_4&#39;,5,this)">5</button></div></td></tr><tr><td>Conflict management (resolving disagreements constructively)</td><td><div class="rg"><button class="rb" onclick="setR(&#39;soft_5&#39;,1,this)">1</button><button class="rb" onclick="setR(&#39;soft_5&#39;,2,this)">2</button><button class="rb" onclick="setR(&#39;soft_5&#39;,3,this)">3</button><button class="rb" onclick="setR(&#39;soft_5&#39;,4,this)">4</button><button class="rb" onclick="setR(&#39;soft_5&#39;,5,this)">5</button></div></td></tr></tbody></table>
+    </div>
+  </div>
+
+  <!-- S5: Training -->
+  <div class="sec" id="sec5">
+    <div class="sh"><div class="sn">5</div><div><div class="st">Training Needs &amp; Priorities</div><div class="ss">Help us understand where development is most needed</div></div></div>
+    <div class="sb">
+      <div class="val-banner" id="err5">Please select at least one GIS training area, at least one general/soft skills area, a preferred format, and training days before continuing.</div>
+
+      <div class="fg"><label class="lbl">Priority GIS training areas (select all that apply)</label><div class="cgrid" id="trainChecks"><label class="ci"><input type="checkbox" data-p="train" value="ArcGIS Pro advanced editing"> ArcGIS Pro advanced editing</label><label class="ci"><input type="checkbox" data-p="train" value="EA demarcation workflows"> EA demarcation workflows</label><label class="ci"><input type="checkbox" data-p="train" value="Geo-point creation &amp; maintenance"> Geo-point creation &amp; maintenance</label><label class="ci"><input type="checkbox" data-p="train" value="Small Area Layer (SAL) management"> Small Area Layer (SAL) management</label><label class="ci"><input type="checkbox" data-p="train" value="Place Names data management"> Place Names data management</label><label class="ci"><input type="checkbox" data-p="train" value="Spatial analysis &amp; geoprocessing"> Spatial analysis &amp; geoprocessing</label><label class="ci"><input type="checkbox" data-p="train" value="ArcGIS Online / web GIS"> ArcGIS Online / web GIS</label><label class="ci"><input type="checkbox" data-p="train" value="Field data collection tools"> Field data collection tools</label><label class="ci"><input type="checkbox" data-p="train" value="ArcGIS Enterprise administration"> ArcGIS Enterprise administration</label><label class="ci"><input type="checkbox" data-p="train" value="Python scripting (arcpy)"> Python scripting (arcpy)</label><label class="ci"><input type="checkbox" data-p="train" value="Cartography &amp; map design"> Cartography &amp; map design</label><label class="ci"><input type="checkbox" data-p="train" value="Data quality assurance (QA/QC)"> Data quality assurance (QA/QC)</label><label class="ci"><input type="checkbox" data-p="train" value="Multi-user geodatabase management"> Multi-user geodatabase management</label><label class="ci"><input type="checkbox" data-p="train" value="Coordinate systems &amp; projections"> Coordinate systems &amp; projections</label><label class="ci"><input type="checkbox" data-p="train" value="Image processing &amp; classification"> Image processing &amp; classification</label><label class="ci"><input type="checkbox" data-p="train" value="Open source GIS (QGIS / PostGIS)"> Open source GIS (QGIS / PostGIS)</label><label class="ci"><input type="checkbox" data-p="train" value="AI &amp; Machine Learning for geospatial analysis"> AI &amp; Machine Learning for geospatial analysis</label><label class="ci"><input type="checkbox" data-p="train" value="Geo-statistical analysis"> Geo-statistical analysis</label></div></div>
+
+      <div class="divider"></div>
+
+      <div class="fg">
+        <label class="lbl">General &amp; Professional Skills training needs (select all that apply)</label>
+        <div class="cgrid" id="genTrainChecks"><label class="ci"><input type="checkbox" data-p="gentrain" value="MS Office Suite &amp; general computer literacy"> MS Office Suite &amp; general computer literacy</label><label class="ci"><input type="checkbox" data-p="gentrain" value="Project management"> Project management</label><label class="ci"><input type="checkbox" data-p="gentrain" value="Report writing"> Report writing</label><label class="ci"><input type="checkbox" data-p="gentrain" value="Presentation skills"> Presentation skills</label><label class="ci"><input type="checkbox" data-p="gentrain" value="Analytical thinking &amp; problem solving"> Analytical thinking &amp; problem solving</label><label class="ci"><input type="checkbox" data-p="gentrain" value="Communication skills"> Communication skills</label><label class="ci"><input type="checkbox" data-p="gentrain" value="Adaptability and change management"> Adaptability and change management</label><label class="ci"><input type="checkbox" data-p="gentrain" value="Critical thinking"> Critical thinking</label><label class="ci"><input type="checkbox" data-p="gentrain" value="Time management"> Time management</label><label class="ci"><input type="checkbox" data-p="gentrain" value="Interpersonal skills &amp; conflict management"> Interpersonal skills &amp; conflict management</label></div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="two">
+        <div class="fg"><label class="lbl">Preferred training format</label>
+          <div class="rgrid" style="grid-template-columns:1fr 1fr">
+            <label class="ri"><input type="radio" name="fmt" value="Classroom (Esri SA)"> Classroom (Esri SA)</label>
+            <label class="ri"><input type="radio" name="fmt" value="Online self-paced"> Online self-paced</label>
+            <label class="ri"><input type="radio" name="fmt" value="Virtual instructor-led"> Virtual instructor-led</label>
+            <label class="ri"><input type="radio" name="fmt" value="On-the-job mentorship"> On-the-job mentorship</label>
+            <label class="ri"><input type="radio" name="fmt" value="GIS degree at accredited tertiary institution"> GIS degree at accredited tertiary institution</label>
+          </div>
+        </div>
+        <div class="fg"><label class="lbl">Training days available per year</label>
+          <select id="trainDays">
+            <option value="">— Select —</option>
+            <option>1 – 3 days</option><option>4 – 6 days</option>
+            <option>7 – 10 days</option><option>More than 10 days</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label class="lbl">Esri SA courses previously attended (select all that apply)</label><div class="cgrid" id="courseChecks"><label class="ci"><input type="checkbox" data-p="course" value="ArcGIS Pro Basic (AGPB)"> ArcGIS Pro Basic (AGPB)</label><label class="ci"><input type="checkbox" data-p="course" value="ArcGIS Pro Standard (AGPS)"> ArcGIS Pro Standard (AGPS)</label><label class="ci"><input type="checkbox" data-p="course" value="ArcGIS Pro Advanced (AGPA)"> ArcGIS Pro Advanced (AGPA)</label><label class="ci"><input type="checkbox" data-p="course" value="ArcGIS Pro: Essential Workflows (APEW)"> ArcGIS Pro: Essential Workflows (APEW)</label><label class="ci"><input type="checkbox" data-p="course" value="Introduction to GIS Using ArcGIS (GISA)"> Introduction to GIS Using ArcGIS (GISA)</label><label class="ci"><input type="checkbox" data-p="course" value="Creating and Editing Data with ArcGIS Pro (EDAP)"> Creating and Editing Data with ArcGIS Pro (EDAP)</label><label class="ci"><input type="checkbox" data-p="course" value="Spatial Analysis Using ArcGIS Pro (SNAP)"> Spatial Analysis Using ArcGIS Pro (SNAP)</label><label class="ci"><input type="checkbox" data-p="course" value="Field Data Collection and Management (FIDA)"> Field Data Collection and Management (FIDA)</label><label class="ci"><input type="checkbox" data-p="course" value="ArcGIS Online: Essential Workflows (AGON)"> ArcGIS Online: Essential Workflows (AGON)</label><label class="ci"><input type="checkbox" data-p="course" value="ArcGIS Enterprise: Base Deployment (EBAS)"> ArcGIS Enterprise: Base Deployment (EBAS)</label><label class="ci"><input type="checkbox" data-p="course" value="Creating Maps and Visualization (MVIS)"> Creating Maps and Visualization (MVIS)</label><label class="ci"><input type="checkbox" data-p="course" value="ArcGIS Dashboards (DASH)"> ArcGIS Dashboards (DASH)</label><label class="ci"><input type="checkbox" data-p="course" value="Creating Python Scripts for ArcGIS (PYTS)"> Creating Python Scripts for ArcGIS (PYTS)</label><label class="ci"><input type="checkbox" data-p="course" value="Versioned Workflows / Multiuser Geodatabase (IVGD)"> Versioned Workflows / Multiuser Geodatabase (IVGD)</label><label class="ci"><input type="checkbox" data-p="course" value="Migrating ArcMap to ArcGIS Pro (PROM)"> Migrating ArcMap to ArcGIS Pro (PROM)</label><label class="ci"><input type="checkbox" data-p="course" value="None attended yet"> None attended yet</label></div></div>
+    </div>
+  </div>
+
+  <!-- S6: Challenges -->
+  <div class="sec" id="sec6">
+    <div class="sh"><div class="sn">6</div><div><div class="st">Challenges &amp; Recommendations</div><div class="ss">Your input shapes the team's development plan</div></div></div>
+    <div class="sb">
+      <div class="val-banner" id="err6">Please answer all questions before submitting.</div>
+
+      <div class="fg"><label class="lbl">How confident are you in contributing to the Geography Division's strategic priorities? <span class="req">*</span></label>
+        <select id="stratConfidence">
+          <option value="">— Select —</option>
+          <option>Very confident — I fully understand my role in the strategic plan</option>
+          <option>Fairly confident — I understand most strategic priorities</option>
+          <option>Somewhat confident — I have a general awareness</option>
+          <option>Not confident — I need more clarity on the strategic direction</option>
+          <option>Not aware — I was not familiar with the strategic plan</option>
+        </select>
+      </div>
+
+      <div class="fg"><label class="lbl">Which emerging technology do you feel the Division should invest in most urgently to achieve its strategic goals?</label>
+        <select id="emergingTech">
+          <option value="">— Select —</option>
+          <option>Artificial Intelligence (AI) &amp; Machine Learning for spatial analysis</option>
+          <option>Open source GIS platforms (QGIS, PostGIS, GRASS)</option>
+          <option>Mixed-mode digital data collection tools</option>
+          <option>Cloud-based GIS &amp; geo-portal enhancements</option>
+          <option>Drone / UAV technology for geo-data capture</option>
+          <option>Advanced geo-statistical modelling tools</option>
+          <option>I am not sure</option>
+        </select>
+      </div>
+
+      <div class="fg"><label class="lbl">Any additional comments, suggestions or recommendations for improving capacity in the Geography Division?</label><textarea id="comments" placeholder="Strategic recommendations, training ideas, support needed, or any other observations..."></textarea></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="nav" id="navRow">
+  <button class="btn b-sec" id="btnBack" style="visibility:hidden">← Back</button>
+  <button class="btn b-pri" id="btnNext">Next →</button>
+  <button class="btn b-sub" id="btnSub" style="display:none">Submit Survey</button>
+</div>
+
+<div class="done-screen" id="doneScreen">
+  <div class="done-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg></div>
+  <h2>Submission Complete</h2>
+  <p>Your survey has been submitted successfully. Please keep your reference number for your records.</p>
+
+  <div style="background:#e8f0fc;border:1px solid #b3cef5;border-radius:10px;padding:18px 22px;margin:20px auto;max-width:520px;text-align:center">
+    <p style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">Submission Reference Number</p>
+    <p id="refNumber" style="font-size:22px;font-weight:700;color:var(--primary);letter-spacing:3px;font-family:monospace"></p>
+    <p style="font-size:11px;color:var(--muted);margin-top:6px">Please note this number. You may be asked to quote it.</p>
+  </div>
+
+  <div id="emailStatus" style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin:16px auto;max-width:520px;text-align:left">
+    <p style="font-size:12px;font-weight:700;color:var(--dark);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">Email Delivery Status</p>
+    <p id="emailMsg" style="font-size:12px;color:var(--muted);">⏳ Sending results to the survey administrator…</p>
+  </div>
+  <p style="font-size:11px;color:#a0aec0;margin-top:6px">Your survey results are sent securely to the administrator.</p>
+</div>
+</main>
+
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DIRECTORATE → SECTION MAPPING
+// Each directorate only sees the sections relevant to their role.
+// S1 = Personal (all), S2 = Core ArcGIS, S3 = Frames Tasks,
+// S4 = General/Professional Skills, S5 = Training, S6 = Challenges
+// ═══════════════════════════════════════════════════════════════
+
+const SECTION_MAP = {
+  // Geospatial Frames: full survey — GIS skills + Frames tasks
+  'Directorate: Geospatial Frames':                  [1,2,3,4,5,6],
+  // Geographic Support: core GIS + general skills (no frames-specific)
+  'Directorate: Geographic Support Services':         [1,2,4,5,6],
+  // Spatial Data Systems: core GIS + general skills (no frames-specific)
+  'Directorate: Spatial Data Systems and Management': [1,2,4,5,6],
+  // Coordination & Integration: management/admin focus only
+  'Directorate: Coordination and Integration':        [1,4,5,6],
+  // CD Geography: leadership — general/professional skills only
+  'CD: Geography (Chief Directorate)':                [1,4,5,6]
+};
+
+// Per-directorate customised skill lists
+// Core GIS — filtered by directorate
+const coreAll=[
+  "Navigate and use the ArcGIS Pro interface",
+  "Create and manage map projects in ArcGIS Pro",
+  "Import / export spatial data (shapefiles, geodatabases, CSV)",
+  "Edit features and attributes in ArcGIS Pro",
+  "Perform geoprocessing tasks (clip, merge, intersect, dissolve)",
+  "Conduct spatial analysis (overlay, buffer, proximity)",
+  "Work with coordinate systems and map projections",
+  "Manage and publish data to ArcGIS Online / geo-portal",
+  "Use data management tools in ArcGIS Pro (geodatabase management, data conversion, schema tools)",
+  "Support mixed-mode data collection workflows",
+  "Conduct geo-statistical analysis to support statistical products"
+];
+
+// Geographic Support Services — field & mobile focused
+const coreGSS=[
+  "Navigate and use the ArcGIS Pro interface",
+  "Create and manage map projects in ArcGIS Pro",
+  "Import / export spatial data (shapefiles, geodatabases, CSV)",
+  "Use field data collection tools (Field Maps / Survey123)",
+  "Manage and publish data to ArcGIS Online / geo-portal",
+  "Work with coordinate systems and map projections",
+  "Create cartographic maps for publication",
+  "Use data management tools in ArcGIS Pro (geodatabase management, data conversion, schema tools)",
+  "Support mixed-mode data collection workflows",
+  "Conduct spatial analysis (overlay, buffer, proximity)"
+];
+
+// Spatial Data Systems — systems, databases, admin focused
+const coreSDS=[
+  "Navigate and use the ArcGIS Pro interface",
+  "Create and manage map projects in ArcGIS Pro",
+  "Import / export spatial data (shapefiles, geodatabases, CSV)",
+  "Perform geoprocessing tasks (clip, merge, intersect, dissolve)",
+  "Work with coordinate systems and map projections",
+  "Manage and publish data to ArcGIS Online / geo-portal",
+  "Use data management tools in ArcGIS Pro (geodatabase management, data conversion, schema tools)",
+  "Use open-source GIS tools (QGIS, GRASS, PostGIS)",
+  "Apply AI / Machine Learning concepts to geospatial analysis",
+  "Conduct geo-statistical analysis to support statistical products"
+];
+
+const frames=[
+  "Create and update Geo-Point (dwelling point) data",
+  "Delineate and update Enumeration Areas (EAs)",
+  "Maintain and quality-check EA boundary topology",
+  "Manage and update the Place Names register / layer",
+  "Create and maintain the Small Area Layer (SAL)",
+  "Perform EA demarcation for census fieldwork planning",
+  "Conduct spatial data quality assurance (QA/QC)",
+  "Manage versioned editing in a multi-user geodatabase",
+  "Detect and resolve spatial data conflicts / overlaps",
+  "Use ArcGIS Enterprise for publishing frame services"
+];
+
+const msGenSkills=[];
+const msOfficeSkills=[
+  "Microsoft Word (documents, reports, formatting)",
+  "Microsoft Excel (data entry, formulas, charts)",
+  "Microsoft PowerPoint (presentations, slide design)",
+  "Microsoft Teams / SharePoint (collaboration tools)"
+];
+const genSkills=[
+  "Project management (planning, timelines, deliverables)",
+  "Report writing (clear, structured, professional reports)",
+  "Presentation skills (delivering to groups, stakeholders)",
+  "Analytical thinking & problem solving"
+];
+const softSkills=[
+  "Communication (written and verbal, across all levels)",
+  "Adaptability (adjusting to change and new challenges)",
+  "Critical thinking (evaluating information to make sound decisions)",
+  "Time management (prioritising tasks and meeting deadlines)",
+  "Interpersonal skills (building positive working relationships)",
+  "Conflict management (resolving disagreements constructively)"
+];
+
+// Training areas — all
+const trainAreasAll=[
+  "ArcGIS Pro advanced editing","EA demarcation workflows",
+  "Geo-point creation & maintenance","Small Area Layer (SAL) management",
+  "Place Names data management","Spatial analysis & geoprocessing",
+  "ArcGIS Online / web GIS","Field data collection tools",
+  "ArcGIS Enterprise administration","Python scripting (arcpy)",
+  "Cartography & map design","Data quality assurance (QA/QC)",
+  "Multi-user geodatabase management","Coordinate systems & projections",
+  "Image processing & classification",
+  "Open source GIS (QGIS / PostGIS)",
+  "AI & Machine Learning for geospatial analysis",
+  "Geo-statistical analysis"
+];
+// Geographic Support — field/mobile focused training
+const trainAreasGSS=[
+  "ArcGIS Pro essential workflows","Field data collection tools",
+  "Cartography & map design","Coordinate systems & projections",
+  "ArcGIS Online / web GIS","Spatial analysis & geoprocessing",
+  "Data quality assurance (QA/QC)","Open source GIS (QGIS / PostGIS)"
+];
+// Spatial Data Systems — systems/admin focused training
+const trainAreasSDS=[
+  "ArcGIS Enterprise administration","ArcGIS Online / web GIS",
+  "Python scripting (arcpy)","Multi-user geodatabase management",
+  "Spatial analysis & geoprocessing","Data quality assurance (QA/QC)",
+  "Open source GIS (QGIS / PostGIS)",
+  "AI & Machine Learning for geospatial analysis","Geo-statistical analysis",
+  "Image processing & classification"
+];
+// Coordination/CD — management focused training
+const trainAreasCoord=[
+  "GIS project management","Stakeholder engagement & liaison",
+  "AI & Machine Learning for geospatial analysis",
+  "Open source GIS awareness","Geo-statistical analysis awareness"
+];
+
+const genTrainAreas=[
+  "MS Office Suite & general computer literacy",
+  "Project management",
+  "Report writing",
+  "Presentation skills",
+  "Analytical thinking & problem solving",
+  "Communication skills",
+  "Adaptability and change management",
+  "Critical thinking",
+  "Time management",
+  "Interpersonal skills & conflict management"
+];
+
+const courses=[
+  "ArcGIS Pro Basic (AGPB)","ArcGIS Pro Standard (AGPS)","ArcGIS Pro Advanced (AGPA)",
+  "ArcGIS Pro: Essential Workflows (APEW)","Introduction to GIS Using ArcGIS (GISA)",
+  "Creating and Editing Data with ArcGIS Pro (EDAP)","Spatial Analysis Using ArcGIS Pro (SNAP)",
+  "Field Data Collection and Management (FIDA)","ArcGIS Online: Essential Workflows (AGON)",
+  "ArcGIS Enterprise: Base Deployment (EBAS)","Creating Maps and Visualization (MVIS)",
+  "ArcGIS Dashboards (DASH)","Creating Python Scripts for ArcGIS (PYTS)",
+  "Versioned Workflows / Multiuser Geodatabase (IVGD)","Migrating ArcMap to ArcGIS Pro (PROM)",
+  "None attended yet"
+];
+
+// ── Runtime state ──────────────────────────────────────────────
+let activeSections = [1,2,3,4,5,6]; // default; updated on directorate change
+let cur = 1;
+const R = {};
+
+// ── Get active sections ─────────────────────────────────────────
+function getActiveSections(){
+  return [1,2,3,4,5,6];
+}
+
+// ── Get core skills list ────────────────────────────────────────
+function getCoreForDir(){
+  return coreAll;
+}
+
+// ── Get training areas ──────────────────────────────────────────
+function getTrainForDir(){
+  return trainAreasAll;
+}
+
+// ── Build sections 2, 3 and 5 on init ─────────────────────────
+function onDirectorateChange(){
+  activeSections = getActiveSections();
+
+  // Rebuild core table
+  const cb = document.getElementById('coreBody');
+  cb.innerHTML='';
+  const coreList = getCoreForDir();
+  coreList.forEach((s,i)=>{
+    const k=`core_${i}`; R[k]=0;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${s}</td><td><div class="rg">${[1,2,3,4,5].map(n=>`<button class="rb" onclick="setR('${k}',${n},this)">${n}</button>`).join('')}</div></td>`;
+    cb.appendChild(tr);
+  });
+
+  // Rebuild frames table
+  const fb = document.getElementById('framesBody');
+  fb.innerHTML='';
+  frames.forEach((s,i)=>{
+    const k=`frames_${i}`; R[k]=0;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${s}</td><td><div class="rg">${[1,2,3,4,5].map(n=>`<button class="rb" onclick="setR('${k}',${n},this)">${n}</button>`).join('')}</div></td>`;
+    fb.appendChild(tr);
+  });
+
+  // Rebuild training checkboxes
+  const tc = document.getElementById('trainChecks');
+  tc.innerHTML='';
+  getTrainForDir().forEach(o=>{
+    const l=document.createElement('label'); l.className='ci';
+    l.innerHTML=`<input type="checkbox" data-p="train" value="${o}"> ${o}`;
+    tc.appendChild(l);
+  });
+
+  buildDots();
+  updProg();
+}
+
+// ── UI Builders ───────────────────────────────────────────────
+function buildTable(id, items, pfx){
+  const tb=document.getElementById(id);
+  items.forEach((s,i)=>{
+    const k=`${pfx}_${i}`; R[k]=0;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${s}</td><td><div class="rg">${[1,2,3,4,5].map(n=>`<button class="rb" onclick="setR('${k}',${n},this)">${n}</button>`).join('')}</div></td>`;
+    tb.appendChild(tr);
+  });
+}
+
+function setR(k,v,btn){
+  R[k]=v;
+  btn.closest('.rg').querySelectorAll('.rb').forEach(b=>{
+    b.className='rb';
+    b.classList.remove('unrated');
+    if(+b.textContent===v) b.classList.add(`s${v}`);
+  });
+}
+
+function buildChecks(id, items, pfx){
+  const c=document.getElementById(id);
+  items.forEach(o=>{
+    const l=document.createElement('label'); l.className='ci';
+    l.innerHTML=`<input type="checkbox" data-p="${pfx}" value="${o}"> ${o}`;
+    c.appendChild(l);
+  });
+}
+
+function buildDots(){
+  const c=document.getElementById('dots');
+  c.innerHTML='';
+  activeSections.forEach((s,i)=>{
+    const d=document.createElement('div');
+    d.className='dot-s'; d.id=`d${s}`; c.appendChild(d);
+  });
+}
+
+function updProg(){
+  const idx = activeSections.indexOf(cur);
+  const total = activeSections.length;
+  const pos = idx+1;
+  document.getElementById('pf').style.width=((idx)/total*100)+'%';
+  document.getElementById('pl').textContent=`Section ${pos} of ${total}`;
+  activeSections.forEach(s=>{
+    const d=document.getElementById(`d${s}`);
+    if(!d) return;
+    d.className='dot-s';
+    if(s<cur) d.classList.add('done');
+    else if(s===cur) d.classList.add('active');
+  });
+}
+
+// ── Helpers ───────────────────────────────────────────────────
+function getChecked(pfx){return[...document.querySelectorAll(`[data-p="${pfx}"]:checked`)].map(e=>e.value).join('; ');}
+function getRadio(nm){const e=document.querySelector(`input[name="${nm}"]:checked`);return e?e.value:'';}
+function rLbl(v){return['Not rated','No knowledge','Basic awareness','Intermediate','Proficient','Expert'][v]||'';}
+function toggleOtherQual(sel){document.getElementById('otherQualWrap').style.display=sel.value==='Other'?'':'none';}
+function getQual(){
+  const sel=document.getElementById('qual').value;
+  if(sel==='Other'){const o=document.getElementById('otherQual').value.trim();return o?`Other: ${o}`:'Other';}
+  return sel;
+}
+
+// ── Validation (section-aware) ─────────────────────────────────
+function showErr(id,show){const el=document.getElementById(id);if(el)el.classList.toggle('show',show);}
+function markField(el,valid){if(el)el.classList.toggle('err',!valid);}
+
+function validateSection(n){
+  let ok=true;
+  if(n===1){
+    const nm=document.getElementById('fullName');
+    const em=document.getElementById('email');
+    const jt=document.getElementById('jobTitle');
+    const yr=document.getElementById('yearsExp');
+    [nm,em,jt].forEach(f=>{const v=f.value.trim();markField(f,!!v);if(!v)ok=false;});
+    markField(yr,!!yr.value);if(!yr.value)ok=false;
+    if(document.getElementById('qual').value==='Other'){
+      const oq=document.getElementById('otherQual');
+      markField(oq,!!oq.value.trim());if(!oq.value.trim())ok=false;
+    }
+    showErr('err1',!ok);
+  } else if(n===2){
+    const coreList = getCoreForDir();
+    const unrated=coreList.filter((_,i)=>!R[`core_${i}`]);
+    ok=unrated.length===0;
+    document.querySelectorAll('#coreBody tr').forEach((tr,i)=>{
+      tr.querySelectorAll('.rb').forEach(b=>{if(!R[`core_${i}`])b.classList.add('unrated');else b.classList.remove('unrated');});
+    });
+    showErr('err2',!ok);
+  } else if(n===3){
+    const unrated=frames.filter((_,i)=>!R[`frames_${i}`]);
+    ok=unrated.length===0;
+    document.querySelectorAll('#framesBody tr').forEach((tr,i)=>{
+      tr.querySelectorAll('.rb').forEach(b=>{if(!R[`frames_${i}`])b.classList.add('unrated');else b.classList.remove('unrated');});
+    });
+    showErr('err3',!ok);
+  } else if(n===4){
+    const unratedGen=msGenSkills.filter((_,i)=>!R[`msgen_${i}`]);
+    const unratedOff=msOfficeSkills.filter((_,i)=>!R[`msoff_${i}`]);
+    const unratedProf=genSkills.filter((_,i)=>!R[`gen_${i}`]);
+    const unratedSoft=softSkills.filter((_,i)=>!R[`soft_${i}`]);
+    ok=unratedGen.length===0&&unratedOff.length===0&&unratedProf.length===0&&unratedSoft.length===0;
+    document.querySelectorAll('#msGenBody tr').forEach((tr,i)=>{
+      tr.querySelectorAll('.rb').forEach(b=>{if(!R[`msgen_${i}`])b.classList.add('unrated');else b.classList.remove('unrated');});
+    });
+    document.querySelectorAll('#msOfficeBody tr').forEach((tr,i)=>{
+      tr.querySelectorAll('.rb').forEach(b=>{if(!R[`msoff_${i}`])b.classList.add('unrated');else b.classList.remove('unrated');});
+    });
+    document.querySelectorAll('#genBody tr').forEach((tr,i)=>{
+      tr.querySelectorAll('.rb').forEach(b=>{if(!R[`gen_${i}`])b.classList.add('unrated');else b.classList.remove('unrated');});
+    });
+    document.querySelectorAll('#softBody tr').forEach((tr,i)=>{
+      tr.querySelectorAll('.rb').forEach(b=>{if(!R[`soft_${i}`])b.classList.add('unrated');else b.classList.remove('unrated');});
+    });
+    showErr('err4',!ok);
+  } else if(n===5){
+    const hasTraining=[...document.querySelectorAll('[data-p="train"]:checked')].length>0;
+    const hasGenTrain=[...document.querySelectorAll('[data-p="gentrain"]:checked')].length>0;
+    const hasFmt=!!getRadio('fmt');
+    const hasDays=!!document.getElementById('trainDays').value;
+    ok=hasTraining&&hasGenTrain&&hasFmt&&hasDays;
+    showErr('err5',!ok);
+  } else if(n===6){
+    const co=document.getElementById('comments').value.trim();
+    const sc=document.getElementById('stratConfidence').value;
+    markField(document.getElementById('comments'),!!co);if(!co)ok=false;
+    markField(document.getElementById('stratConfidence'),!!sc);if(!sc)ok=false;
+    showErr('err6',!ok);
+  }
+  return ok;
+}
+
+// ── Navigation (skips hidden sections) ────────────────────────
+function go(dir){
+  if(dir>0&&!validateSection(cur))return;
+  showErr(`err${cur}`,false);
+  document.getElementById(`sec${cur}`).classList.remove('active');
+
+  const idx = activeSections.indexOf(cur);
+  const nextIdx = idx + dir;
+
+  if(nextIdx < 0 || nextIdx >= activeSections.length) return;
+  cur = activeSections[nextIdx];
+
+  document.getElementById(`sec${cur}`).classList.add('active');
+  updProg();
+
+  const isFirst = (activeSections.indexOf(cur)===0);
+  const isLast  = (activeSections.indexOf(cur)===activeSections.length-1);
+  document.getElementById('btnBack').style.visibility = isFirst?'hidden':'visible';
+  document.getElementById('btnNext').style.display    = isLast?'none':'';
+  document.getElementById('btnSub').style.display     = isLast?'':'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── Data Collection ────────────────────────────────────────────
+function collectSubmission(){
+  const coreList = getCoreForDir();
+  return {
+    timestamp:    new Date().toISOString(),
+    name:         document.getElementById('fullName').value.trim(),
+    email:        document.getElementById('email').value.trim(),
+    jobTitle:     document.getElementById('jobTitle').value.trim(),
+    yearsExp:     document.getElementById('yearsExp').value,
+    qual:         getQual(),
+    nonGisQual:   document.getElementById('nonGisQual').value.trim(),
+    core:         coreAll.map((s,i)=>({skill:s,rating:R[`core_${i}`]||0})),
+    frames:       activeSections.includes(3)?frames.map((s,i)=>({skill:s,rating:R[`frames_${i}`]||0})):[],
+    msGenSkills:  msGenSkills.map((s,i)=>({skill:s,rating:R[`msgen_${i}`]||0})),
+    msOfficeSkills:msOfficeSkills.map((s,i)=>({skill:s,rating:R[`msoff_${i}`]||0})),
+    genSkills:    genSkills.map((s,i)=>({skill:s,rating:R[`gen_${i}`]||0})),
+    softSkills:   softSkills.map((s,i)=>({skill:s,rating:R[`soft_${i}`]||0})),
+    trainAreas:   getChecked('train'),
+    genTrainAreas:getChecked('gentrain'),
+    trainFmt:     getRadio('fmt'),
+    trainDays:    document.getElementById('trainDays').value,
+    courses:      getChecked('course'),
+    stratConfidence:  document.getElementById('stratConfidence').value,
+    emergingTech: document.getElementById('emergingTech').value,
+    comments:     document.getElementById('comments').value.trim()
+  };
+}
+
+// ── Reference number ───────────────────────────────────────────
+function generateRefNumber(sub){
+  const d=new Date(sub.timestamp);
+  const mo=String(d.getMonth()+1).padStart(2,'0');
+  const day=String(d.getDate()).padStart(2,'0');
+  const hash=Math.abs([...(sub.name+sub.email)].reduce((a,c)=>((a<<5)-a+c.charCodeAt(0))|0,0));
+  const suffix=hash.toString(36).toUpperCase().slice(0,3);
+  return `GSF-${mo}${day}-${suffix}`;
+}
+
+// ── Build email body ───────────────────────────────────────────
+function buildEmailBody(sub, refNum){
+  const hr='─'.repeat(55);
+  let t='GEO-SPATIAL FRAMES SKILLS AUDIT 2026\n';
+  t+=`Geography Division | Strategic Plan 2026/27–2029/30\n${hr}\n\n`;
+  t+=`REFERENCE: ${refNum}\nSUBMITTED: ${new Date(sub.timestamp).toLocaleString('en-ZA')}\n\n`;
+  t+=`RESPONDENT\n${hr}\n`;
+  t+=`Name:          ${sub.name}\nEmail:         ${sub.email}\nJob Title:     ${sub.jobTitle}\n`;
+  t+=`Years in GIS:  ${sub.yearsExp}\nQualification: ${sub.qual}\nOther Qual:    ${sub.nonGisQual||'N/A'}\n\n`;
+  if(sub.core && sub.core.length){
+    t+=`CORE GIS SKILLS  (1=No knowledge, 5=Expert)\n${hr}\n`;
+    sub.core.forEach(c=>{t+=`[${'█'.repeat(c.rating)}${'░'.repeat(5-c.rating)}] ${c.rating}/5  ${c.skill}\n`;});
+    t+='\n';
+  }
+  if(sub.frames && sub.frames.length){
+    t+=`FRAMES-SPECIFIC TASKS\n${hr}\n`;
+    sub.frames.forEach(f=>{t+=`[${'█'.repeat(f.rating)}${'░'.repeat(5-f.rating)}] ${f.rating}/5  ${f.skill}\n`;});
+    t+='\n';
+  }
+  t+=`GENERAL & PROFESSIONAL SKILLS\n${hr}\n`;
+  t+=`General Computer Skills:\n`;
+  (sub.msGenSkills||[]).forEach(s=>{t+=`[${'█'.repeat(s.rating)}${'░'.repeat(5-s.rating)}] ${s.rating}/5  ${s.skill}\n`;});
+  t+=`\nMS Office Suite:\n`;
+  (sub.msOfficeSkills||[]).forEach(s=>{t+=`[${'█'.repeat(s.rating)}${'░'.repeat(5-s.rating)}] ${s.rating}/5  ${s.skill}\n`;});
+  t+=`\nProfessional & Analytical Skills:\n`;
+  (sub.genSkills||[]).forEach(s=>{t+=`[${'█'.repeat(s.rating)}${'░'.repeat(5-s.rating)}] ${s.rating}/5  ${s.skill}\n`;});
+  t+=`\nSoft Skills:\n`;
+  (sub.softSkills||[]).forEach(s=>{t+=`[${'█'.repeat(s.rating)}${'░'.repeat(5-s.rating)}] ${s.rating}/5  ${s.skill}\n`;});
+  t+=`\nTRAINING NEEDS\n${hr}\n`;
+  t+=`Priority GIS training areas: ${sub.trainAreas||'None'}\n`;
+  t+=`General & Professional Skills training needs: ${sub.genTrainAreas||'None'}\n`;
+  t+=`Format:  ${sub.trainFmt||'Not selected'}\nDays/yr: ${sub.trainDays||'Not selected'}\nCourses: ${sub.courses||'None'}\n`;
+  t+=`\nCHALLENGES & STRATEGIC FEEDBACK\n${hr}\n`;
+  t+=`Strategic confidence: ${sub.stratConfidence||'Not answered'}\n`;
+  t+=`Emerging tech priority: ${sub.emergingTech||'Not answered'}\n\n`;
+  t+=`Additional comments:\n${sub.comments||'(none)'}\n\n`;
+  t+=`${hr}\nEnd of submission  ${refNum}\n`;
+  return t;
+}
+
+// ── EmailJS ────────────────────────────────────────────────────
+const ADMIN_EMAIL = 'Geoskillsaudit@statssa.gov.za';
+
+function openGmailFallback(sub, refNum){
+  const body  = buildEmailBody(sub, refNum);
+  const subj  = encodeURIComponent('[GSF Skills Audit 2026] '+sub.name+' — Ref: '+refNum);
+  const bodyE = encodeURIComponent(body);
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(ADMIN_EMAIL)+'&su='+subj+'&body='+bodyE,'_blank');
+}
+
+function openMailtoFallback(sub, refNum){
+  const body = buildEmailBody(sub, refNum);
+  const subj = '[GSF Skills Audit 2026] '+sub.name+' — Ref: '+refNum;
+  // Build a .eml file that Outlook opens directly — bypasses mailto: browser restrictions
+  const emlContent = [
+    'To: '+ADMIN_EMAIL,
+    'Subject: '+subj,
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    '',
+    body
+  ].join('\r\n');
+  const blob = new Blob([emlContent], {type: 'message/rfc822'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = 'GSF_Skills_Audit_'+refNum+'.eml';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 3000);
+}
+
+function setEmailStatus(ok, sub, refNum, errDetail){
+  const box = document.getElementById('emailStatus');
+  const msg = document.getElementById('emailMsg');
+  if(ok){
+    box.style.cssText='background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:18px 22px;margin:16px auto;max-width:520px;text-align:left';
+    msg.innerHTML='<strong style="color:#166534">✅ Results sent successfully to Geoskillsaudit@statssa.gov.za</strong>';
+  } else {
+    box.style.cssText='background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:18px 22px;margin:16px auto;max-width:520px;text-align:left';
+    const refNumDisp = refNum || (window._ref || '');
+    msg.innerHTML=
+      '<strong style="color:#991b1b">⚠️ Automatic email failed.</strong> '+
+      '<span style="font-size:11px;color:#b91c1c">('+errDetail+')</span><br><br>'+
+      '<span style="font-size:12px;color:#333"><strong>Please send your results manually using one of the options below:</strong></span><br><br>'+
+      '<button onclick="openMailtoFallback(window._sub,window._ref)" '+
+      'style="background:#1d4ed8;color:#fff;border:none;padding:10px 18px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;width:100%;margin-bottom:8px">'+
+      '📧 Download & Open in Outlook</button>'+
+      '<button onclick="openGmailFallback(window._sub,window._ref)" '+
+      'style="background:#0a4fa6;color:#fff;border:none;padding:10px 18px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;width:100%;margin-bottom:8px">'+
+      '✉ Open in Gmail</button>'+
+      '<div style="margin-top:6px;padding:10px;background:#fafafa;border:1px solid #e5e7eb;border-radius:6px;font-size:11px;color:#555">'+
+      '📋 <strong>Reference number:</strong> '+refNumDisp+'<br>'+
+      '<span style="color:#888">Keep this for your records. Send your reference number to <strong>Geoskillsaudit@statssa.gov.za</strong> if the email buttons do not work.</span>'+
+      '</div>';
+  }
+}
+
+function showDone(refNum){
+  document.getElementById('wrap').style.display='none';
+  document.getElementById('navRow').style.display='none';
+  document.getElementById('doneScreen').classList.add('active');
+  document.getElementById('pf').style.width='100%';
+  document.getElementById('pl').textContent='Submitted';
+  document.getElementById('refNumber').textContent=refNum;
+}
+
+// ── EmailJS config ─────────────────────────────────────────────
+const EMAILJS_PUBLIC_KEY  = 'z1TkvRX0ELatchEWa';
+const EMAILJS_SERVICE_ID  = 'service_xrycjug';
+const EMAILJS_TEMPLATE_ID = 'template_c7p9yzu';
+
+// ── Load & initialise EmailJS ──────────────────────────────────
+function loadEmailJS(){
+  return new Promise((resolve, reject)=>{
+    if(typeof emailjs !== 'undefined'){ emailjs.init(EMAILJS_PUBLIC_KEY); resolve(); return; }
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+    s.onload = ()=>{ emailjs.init(EMAILJS_PUBLIC_KEY); resolve(); };
+    s.onerror = ()=>{
+      const s2 = document.createElement('script');
+      s2.src = 'https://unpkg.com/@emailjs/browser@4/dist/email.min.js';
+      s2.onload  = ()=>{ emailjs.init(EMAILJS_PUBLIC_KEY); resolve(); };
+      s2.onerror = ()=>{ reject(new Error('EmailJS could not be loaded')); };
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(s);
+  });
+}
+
+// ── Submit ─────────────────────────────────────────────────────
+async function submit(){
+  if(!validateSection(activeSections[activeSections.length-1]))return;
+  const btn=document.getElementById('btnSub');
+  btn.disabled=true; btn.textContent='Submitting…';
+  const sub=collectSubmission();
+  const refNum=generateRefNumber(sub);
+  const body=buildEmailBody(sub,refNum);
+  window._sub=sub; window._ref=refNum;
+  showDone(refNum);
+  try{
+    await loadEmailJS();
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      to_email:       ADMIN_EMAIL,
+      from_name:      sub.name,
+      reply_to:       sub.email || ADMIN_EMAIL,
+      subject:        '[GSF Skills Audit 2026] '+sub.name+' — Ref: '+refNum,
+      message:        body,
+      survey_results: body,
+      reference:      refNum,
+      respondent:     sub.name,
+      job_title:      sub.jobTitle,
+      submitted_at:   new Date(sub.timestamp).toLocaleString('en-ZA')
+    });
+    setEmailStatus(true,sub,refNum,'');
+  }catch(err){
+    const detail = err && err.text ? err.text : (err && err.status ? 'Status '+err.status : String(err));
+    console.error('EmailJS error:',err);
+    setEmailStatus(false,sub,refNum,detail);
+  }
+}
+
+// ── Init ───────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function(){
+  // Build static tables (general skills — same for all)
+  document.getElementById('msOfficeBody').innerHTML='';
+  buildTable('msOfficeBody',msOfficeSkills,'msoff');
+  document.getElementById('genBody').innerHTML='';
+  buildTable('genBody',    genSkills,     'gen');
+  document.getElementById('softBody').innerHTML='';
+  buildTable('softBody',   softSkills,    'soft');
+  document.getElementById('genTrainChecks').innerHTML='';
+  buildChecks('genTrainChecks', genTrainAreas, 'gentrain');
+  document.getElementById('courseChecks').innerHTML='';
+  buildChecks('courseChecks',   courses,       'course');
+
+  // Build all sections on load
+  onDirectorateChange();
+
+  document.getElementById('btnBack').addEventListener('click', function(){ go(-1); });
+  document.getElementById('btnNext').addEventListener('click', function(){ go(1); });
+  document.getElementById('btnSub').addEventListener('click',  function(){ submit(); });
+  document.getElementById('qual').addEventListener('change',   function(){ toggleOtherQual(this); });
+});
+</script>
+
+
+</body></html>
